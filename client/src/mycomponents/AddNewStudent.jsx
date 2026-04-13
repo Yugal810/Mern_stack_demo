@@ -35,7 +35,7 @@ const AddNewStudent = () => {
             console.log("TOKEN:", token);
 
             const response = await axios.post(
-                "http://127.0.0.1:8000/api/students/create",
+                `${import.meta.env.VITE_API_URL}/students/create`,
                 {
                     name: student.name,
                     address: student.address,

@@ -22,7 +22,7 @@ const EditStudent = () => {
     useEffect(() => {
         const token = localStorage.getItem("token");
 
-        axios.get(`http://127.0.0.1:8000/api/students/read/${id}`, {
+        axios.get(`${import.meta.env.VITE_API_URL}/students/read/${id}`, {
             headers: {
                 Authorization: `Bearer ${token}`
             }
@@ -49,7 +49,7 @@ const EditStudent = () => {
 
         try {
             const response = await axios.put(
-                `http://127.0.0.1:8000/api/students/update/${id}`,
+                `${import.meta.env.VITE_API_URL}/students/update/${id}`,
                 student,
                 {
                     headers: {

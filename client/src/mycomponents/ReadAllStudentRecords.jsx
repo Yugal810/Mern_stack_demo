@@ -19,7 +19,7 @@ const ReadAllStudentRecords = () => {
                 const token = localStorage.getItem("token");
 
                 const response = await axios.get(
-                    "http://127.0.0.1:8000/api/students",
+                    `${import.meta.env.VITE_API_URL}/students`,
                     {
                         headers: {
                             Authorization: `Bearer ${token}`
@@ -53,7 +53,7 @@ const ReadAllStudentRecords = () => {
 
         try {
             const response = await axios.delete(
-                `http://127.0.0.1:8000/api/students/delete/${userId}`,
+                `${import.meta.env.VITE_API_URL}/students/delete/${userId}`,
                 {
                     headers: {
                         Authorization: `Bearer ${token}`
